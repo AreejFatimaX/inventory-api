@@ -1,0 +1,14 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "description": "Inventory API - CSC418 Final Lab (Areej Fatima, SP23-BSE-041)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
