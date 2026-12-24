@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs Docker, Node.js 24, Java 21, Jenkins and Ansible on Ubuntu 24.04
 set -e
-#areejfatima admin password usernam AreejFatimaX
+
 # 2 GB swap so the instance does not run out of memory
 if [ ! -f /swapfile ]; then
   sudo fallocate -l 2G /swapfile
