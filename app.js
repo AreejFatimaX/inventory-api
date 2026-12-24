@@ -1,11 +1,20 @@
 const express = require('express');
+const client = require('prom-client');
 const { calculateRemainingStock } = require('./stock');
 
 const app = express();
 app.use(express.json());
 
+// Collect default metrics such as CPU, memory and event loop lag
+client.collectDefaultMetrics();
+
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Inventory API is running' });
+});
+
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', client.register.contentType);
+  res.end(await client.register.metrics());
 });
 
 app.post('/stock', (req, res) => {
